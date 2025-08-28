@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: formulaone-app-deployment
+  annotations:
+    deployment.kubernetes.io/change-cause: "Initial deployment"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: formulaone-app
+  template:
+    metadata:
+      labels:
+        app: formulaone-app
+        env: prod
+        app.kubernetes.io/name: formulaone-app
+    spec:
+      containers:
+      - name: formulaone-app
+        image: shivasanthosh/formulaone:v1
+        ports:
+        - containerPort: 80
+          name: http-web-api
+        - containerPort: 443
+          name: https
+        env:
+        - name: ASPNETCORE_URLS
+          value: "http://+:80"
+        resources:
+          requests:
+            memory: "100Mi"
+            cpu: "100m"
+          limits:
+            memory: "200Mi"
+            cpu: "200m"
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-lb-service
+spec:
+  type: LoadBalancer
+  selector:
+    app.kubernetes.io/name: formulaone-app
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 80
+      name: formulaone-app-port
+

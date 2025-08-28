@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "Jzc+DPntbVU=",
+  "success": true,
+  "projectFilePath": "/Users/shiva/repos/k8s/FormulaOneK8/FormulaOneK8.csproj",
+  "expectedPackageFiles": [
+    "/Users/shiva/.nuget/packages/microsoft.aspnetcore.openapi/9.0.8/microsoft.aspnetcore.openapi.9.0.8.nupkg.sha512",
+    "/Users/shiva/.nuget/packages/microsoft.openapi/1.6.17/microsoft.openapi.1.6.17.nupkg.sha512"
+  ],
+  "logs": []
+}
